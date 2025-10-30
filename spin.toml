@@ -12,7 +12,7 @@ component = "business-logic"
 executor = { type = "wasip3-unstable" }
 
 [component.business-logic]
-source = "target/wasm32-wasip2/release/business_logic.wasm"
+source = "p3/composed.wasm"
 allowed_outbound_hosts = []
 [component.business-logic.build]
 command = "./build.sh"

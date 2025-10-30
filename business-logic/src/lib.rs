@@ -4,10 +4,9 @@ use spin_sdk::http_wasip3::wasip3::{
         proxy,
         types::{ErrorCode, Request, Response},
     },
-    wit_bindgen::StreamResult,
+    wit_bindgen::{spawn, StreamResult},
     wit_future, wit_stream,
 };
-use wit_bindgen_rt::async_support;
 
 struct Component;
 
@@ -21,7 +20,7 @@ impl Guest for Component {
 
         let (mut writer, reader) = wit_stream::new();
 
-        async_support::spawn(async move {
+        spawn(async move {
             let mut body_rx = body;
             let mut chunk = Vec::with_capacity(1024);
             println!("inside async spawn");
