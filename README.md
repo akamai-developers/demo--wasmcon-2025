@@ -15,6 +15,7 @@ spin up
 ### Testing middleware decoding
 
 Sending a request with no compression
+
 ```bash
 curl localhost:3000 --data-binary @data.txt
 ```
@@ -28,11 +29,12 @@ We can see the size logged by the business logic component is the same in both c
 ### Testing middleware encoding
 
 Getting uncompressed response.
+
 ```bash
 curl localhost:3000 --data-binary @data.txt
 ```
 
-Getting compressed response. (this does not work) where you can see the logs say the bytes were passed to the encode but the control never gets to th encoder.finish()
+Getting compressed response. (this does not work) where you can see the logs say the bytes were passed to the encode but the control never gets to th `encoder.finish()`
 
 ```bash
 curl localhost:3000 -H "Accept-Encoding: deflate" --compressed --data-binary @data.txt
