@@ -1,0 +1,15 @@
+[package]
+name = "compression-middleware"
+authors = ["Karthik Ganeshram <karthik.ganeshram@fermyon.com>"]
+description = ""
+version = "0.1.0"
+rust-version = "1.78"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = { workspace = true }
+spin-sdk = { workspace = true }
+flate2 = { workspace = true }
