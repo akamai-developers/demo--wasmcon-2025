@@ -9,9 +9,9 @@ use {
             handler,
             types::{ErrorCode, Headers, Request, Response},
         },
+        wit_bindgen::{self, StreamResult},
         wit_future, wit_stream,
     },
-    spin_sdk::wit_bindgen::{self, StreamResult},
     std::{io::Write, mem},
 };
 

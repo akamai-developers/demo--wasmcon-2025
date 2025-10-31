@@ -3,10 +3,8 @@ members = ["business-logic", "compression-middleware"]
 resolver = "2"
 
 [workspace.dependencies]
+spin-sdk = { version = "5.0.1", features = ["wasip3-unstable"] }
 anyhow = "1.0.100"
-spin-sdk = { git = "https://github.com/karthik2804/spin-rust-sdk", branch = "bump_wit_bindgen_0_46", features = [
-    "wasip3-unstable",
-] }
 flate2 = "1.1.5"
 
 [profile.release]
