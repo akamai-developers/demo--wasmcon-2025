@@ -34,7 +34,7 @@ Getting uncompressed response.
 curl localhost:3000 --data-binary @data.txt
 ```
 
-Getting compressed response. (this does not work) where you can see the logs say the bytes were passed to the encode but the control never gets to th `encoder.finish()`
+Getting compressed response. 
 
 ```bash
 curl localhost:3000 -H "Accept-Encoding: deflate" --compressed --data-binary @data.txt

@@ -3,7 +3,7 @@ members = ["business-logic", "compression-middleware"]
 resolver = "2"
 
 [workspace.dependencies]
-spin-sdk = { version = "5.0.1", features = ["wasip3-unstable"] }
+spin-sdk = { version = "5.1.1", features = ["wasip3-unstable"] }
 anyhow = "1.0.100"
 flate2 = "1.1.5"
 

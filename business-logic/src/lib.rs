@@ -1,50 +1,17 @@
-use spin_sdk::http_wasip3::wasip3::{
-    exports::http::handler::Guest,
-    http::{
-        proxy,
-        types::{ErrorCode, Request, Response},
-    },
-    wit_bindgen::{spawn, StreamResult},
-    wit_future, wit_stream,
-};
+use anyhow::Result;
+use spin_sdk::http_wasip3::{body::IncomingBodyExt, IntoResponse, Request};
 
-struct Component;
+#[spin_sdk::http_wasip3::http_service]
+async fn handle(request: Request) -> Result<impl IntoResponse> {
+    let body = request.into_body();
+    let data = body.bytes().await?;
 
-proxy::export!(Component);
+    println!("receieved {} bytes", data.len());
 
-impl Guest for Component {
-    /// Return a response which echoes the request headers, body, and trailers.
-    async fn handle(request: Request) -> Result<Response, ErrorCode> {
-        let headers = request.get_headers();
-        let (body, trailers) = Request::consume_body(request, wit_future::new(|| Ok(())).1);
+    let text = String::from_utf8_lossy(&data);
+    let converted = text.to_uppercase();
 
-        let (mut writer, reader) = wit_stream::new();
+    println!("Business logic executed");
 
-        spawn(async move {
-            let mut body_rx = body;
-            let mut chunk = Vec::with_capacity(1024);
-            println!("inside async spawn");
-
-            loop {
-                let (status, buf) = body_rx.read(chunk).await;
-                println!("Status {:#?}", status);
-                chunk = String::from_utf8_lossy(&buf)
-                    .to_uppercase()
-                    .as_bytes()
-                    .to_vec();
-                match status {
-                    StreamResult::Complete(_) => {
-                        chunk = writer.write_all(chunk).await;
-                        assert!(chunk.is_empty());
-                    }
-                    StreamResult::Dropped => break,
-                    StreamResult::Cancelled => unreachable!(),
-                }
-            }
-
-            drop(writer);
-        });
-
-        Ok(Response::new(headers, Some(reader), trailers).0)
-    }
+    Ok(converted)
 }
