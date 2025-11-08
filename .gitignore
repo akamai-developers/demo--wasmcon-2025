@@ -3,3 +3,5 @@
 target/
 temp/
 p3/
+.venv
+__pycache__
