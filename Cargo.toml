@@ -1,5 +1,5 @@
 [workspace]
-members = ["business-logic", "compression-middleware"]
+members = ["compression-middleware"]
 resolver = "2"
 
 [workspace.dependencies]

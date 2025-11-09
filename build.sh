@@ -19,6 +19,6 @@ cp ./target/wasm32-wasip2/release/compression_middleware.wasm temp/middleware.wa
 
 wasm-tools compose --skip-validation temp/middleware.wasm -d temp/logic.wasm -o p3/composed.wasm
 
-rm -rf temp
+# rm -rf temp
 
 
