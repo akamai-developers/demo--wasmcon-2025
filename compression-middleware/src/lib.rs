@@ -134,21 +134,15 @@ impl Handler for Component {
 
                     while let StreamResult::Complete(_) = status {
                         (status, chunk) = body.read(chunk).await;
-                        println!("{:#?}", status);
-                        println!("encoding {} bytes", chunk.len());
                         encoder.write_all(&chunk).unwrap();
                         let data = mem::take(encoder.get_mut());
-                        println!("Going to write {} bytes", data.len());
                         let remaining = pipe_tx.write_all(data).await;
                         assert!(remaining.is_empty());
                         *encoder.get_mut() = remaining;
                         chunk.clear();
                     }
 
-                    println!("HERE!");
-
                     let remaining_values = encoder.finish().unwrap();
-                    println!("writing remaining {} bytes", remaining_values.len());
                     let remaining = pipe_tx.write_all(remaining_values).await;
                     assert!(remaining.is_empty());
 

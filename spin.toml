@@ -12,9 +12,10 @@ component = "business-logic"
 executor = { type = "wasip3-unstable" }
 
 [component.business-logic]
-# source = "temp/logic.wasm"
-source = "p3/composed.wasm"
+source = "temp/logic.wasm"
+# source = "p3/composed.wasm"
 allowed_outbound_hosts = []
+
 [component.business-logic.build]
 command = "./build.sh"
 watch = ["src/**/*.rs", "Cargo.toml"]
